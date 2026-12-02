@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student registration form.">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="eyebrow">Student portal</p>
+            <h1>Student Registration</h1>
+            <p>Enter your details in the form below. Fields marked as required must be completed.</p>
+        </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="brand" href="personal_profile.html">Student Portal</a>
+            <div class="nav-links">
+                <a href="personal_profile.html">Home</a>
+                <a href="student_registration_form.html">Registration</a>
+                <a href="student_records_table.html">Student Records</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="intro">
+            <p class="eyebrow">Registration form</p>
+            <h2>Personal and course details</h2>
+            <p class="muted">Please check your information before submitting the form.</p>
+        </section>
+
+        <section class="panel">
+            <form action="#" method="post">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="student-name">Full name *</label>
+                        <input type="text" id="student-name" name="student_name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="student-email">Email address *</label>
+                        <input type="email" id="student-email" name="email" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="student-password">Password *</label>
+                        <input type="password" id="student-password" name="password" placeholder="Create a password" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="dob">Date of birth</label>
+                        <input type="date" id="dob" name="date_of_birth">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="course">Select course</label>
+                        <select id="course" name="course">
+                            <option value="">Choose a course</option>
+                            <option value="BCA">BCA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="BSc">B.Sc.</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="form-field full-width">
+                        <legend>Gender</legend>
+                        <div class="choice-row">
+                            <label class="choice"><input type="radio" name="gender" value="Female"> Female</label>
+                            <label class="choice"><input type="radio" name="gender" value="Male"> Male</label>
+                            <label class="choice"><input type="radio" name="gender" value="Other"> Other</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-field full-width">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="4" placeholder="Enter your address"></textarea>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label class="consent" for="confirm">
+                            <input type="checkbox" id="confirm" name="confirmation" required>
+                            <span>I confirm that the information provided is correct.</span>
+                        </label>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <div class="button-row">
+                            <button class="button" type="submit">Submit registration</button>
+                            <button class="button secondary" type="reset">Clear form</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>Student Registration Page</p>
+          
+        </div>
+    </footer>
+</body>
+</html>
