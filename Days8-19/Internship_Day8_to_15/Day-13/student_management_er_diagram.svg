@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs><style>
+.title{font: bold 34px Arial; fill:#172554}.subtitle{font:18px Arial;fill:#475569}
+.box{fill:#ffffff;stroke:#2563eb;stroke-width:3;rx:18}.head{fill:#1e40af}.headtxt{font:bold 23px Arial;fill:#ffffff}
+.field{font:20px Arial;fill:#0f172a}.key{font:bold 18px Arial;fill:#1d4ed8}.line{stroke:#334155;stroke-width:4;fill:none}
+.label{font:bold 18px Arial;fill:#334155}.note{font:17px Arial;fill:#475569}
+</style></defs>
+<rect width="1400" height="760" fill="#f8fafc"/>
+<text x="700" y="62" text-anchor="middle" class="title">Student Management — ER Diagram</text>
+<text x="700" y="96" text-anchor="middle" class="subtitle">PostgreSQL relational database design</text>
+<!-- students -->
+<rect x="70" y="180" width="360" height="360" class="box"/><rect x="70" y="180" width="360" height="62" class="head" rx="16"/><text x="250" y="220" text-anchor="middle" class="headtxt">students</text>
+<text x="100" y="286" class="key">PK  student_id</text><text x="100" y="330" class="field">full_name</text><text x="100" y="374" class="field">email (UNIQUE)</text><text x="100" y="418" class="field">phone</text><text x="100" y="462" class="field">date_of_birth</text>
+<!-- junction -->
+<rect x="520" y="180" width="380" height="360" class="box"/><rect x="520" y="180" width="380" height="62" class="head" rx="16"/><text x="710" y="220" text-anchor="middle" class="headtxt">student_courses</text>
+<text x="550" y="286" class="key">PK  student_course_id</text><text x="550" y="330" class="key">FK  student_id</text><text x="550" y="374" class="key">FK  course_id</text><text x="550" y="418" class="field">enrollment_date</text><text x="550" y="462" class="note">UNIQUE (student_id, course_id)</text>
+<!-- courses -->
+<rect x="990" y="180" width="340" height="360" class="box"/><rect x="990" y="180" width="340" height="62" class="head" rx="16"/><text x="1160" y="220" text-anchor="middle" class="headtxt">courses</text>
+<text x="1020" y="286" class="key">PK  course_id</text><text x="1020" y="330" class="field">course_code (UNIQUE)</text><text x="1020" y="374" class="field">course_name</text><text x="1020" y="418" class="field">duration_months</text>
+<!-- relationship connectors -->
+<path d="M430 355 L520 355" class="line"/><text x="475" y="330" text-anchor="middle" class="label">1 : many</text>
+<path d="M900 355 L990 355" class="line"/><text x="945" y="330" text-anchor="middle" class="label">many : 1</text>
+<text x="700" y="620" text-anchor="middle" class="label">students 1 — many student_courses many — 1 courses</text>
+<text x="700" y="660" text-anchor="middle" class="note">The junction table represents the many-to-many relationship between students and courses.</text>
+<text x="700" y="700" text-anchor="middle" class="note">PK = Primary Key  |  FK = Foreign Key</text>
+</svg>

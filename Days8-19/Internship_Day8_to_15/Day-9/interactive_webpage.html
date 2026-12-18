@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="#top">Student Directory</a>
+            <span class="topbar-note">Records management</span>
+        </div>
+    </header>
+
+    <main class="page" id="top">
+        <section class="intro">
+            <p class="eyebrow">STUDENT RECORDS</p>
+            <h1>Manage student details</h1>
+            <p class="intro-text">Add a record, search the directory, and view a sample API response.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="add-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / FORM EVENT</p>
+                    <h2 id="add-heading">Add a student</h2>
+                </div>
+                <span class="section-mark" aria-hidden="true">＋</span>
+            </div>
+            <form id="studentForm" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="studentName">Student name</label>
+                        <input id="studentName" name="studentName" type="text"
+                               placeholder="Enter full name" autocomplete="off">
+                        <small class="field-error" id="nameError" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                        <label for="studentCourse">Course</label>
+                        <input id="studentCourse" name="studentCourse" type="text"
+                               placeholder="Enter course" autocomplete="off">
+                        <small class="field-error" id="courseError" aria-live="polite"></small>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">Add student <span aria-hidden="true">↗</span></button>
+                    <p id="formMessage" class="feedback" role="status"></p>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="directory-heading">
+            <div class="section-heading directory-heading">
+                <div>
+                    <p class="eyebrow">02 / DYNAMIC DATA</p>
+                    <h2 id="directory-heading">Student directory</h2>
+                </div>
+                <span class="total-pill"><span id="studentCount">0</span> records</span>
+            </div>
+            <div class="search-wrap">
+                <label class="visually-hidden" for="searchInput">Search students</label>
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="searchInput" type="search" placeholder="Search by student name or course">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Student name</th><th scope="col">Course</th><th scope="col">Action</th></tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <tr class="empty-row"><td colspan="3">No student records yet. Add a student using the form above.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="searchMessage" class="table-note" aria-live="polite"></p>
+        </section>
+
+        <section class="panel api-panel" aria-labelledby="api-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / ASYNCHRONOUS JAVASCRIPT</p>
+                    <h2 id="api-heading">API response</h2>
+                </div>
+                <span class="section-mark api-mark" aria-hidden="true">↗</span>
+            </div>
+            <p class="api-description">Send a request to a sample API and display the response when it arrives.</p>
+            <button id="loadApiButton" class="button button-secondary" type="button">
+                <span class="button-label">Fetch sample data</span><span aria-hidden="true">→</span>
+            </button>
+            <div id="apiStatus" class="api-status" role="status" aria-live="polite">No request sent yet.</div>
+            <article id="apiResult" class="api-result" hidden></article>
+        </section>
+    </main>
+
+    <footer class="footer">Student Directory</footer>
+</body>
+</html>
