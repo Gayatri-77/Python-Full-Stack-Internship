@@ -60,3 +60,39 @@ Response:
 
 ## Current Progress
 Day 21 – Backend Project Setup completed.
+
+
+## Day 22 — Database Configuration
+
+### Database
+PostgreSQL is configured as the database for the Inventory & Stock Management API.
+
+- Database Name: `inventory_db`
+- Database Engine: PostgreSQL
+- Host: localhost
+- Port: 5432
+- Credentials: Stored securely in the `.env` file.
+
+### Database Configuration
+Django database settings are configured to read database credentials from environment variables using `python-dotenv`.
+
+### Database Migrations
+The following commands were used:
+
+```bash
+python manage.py migrate
+python manage.py check
+```
+
+All initial Django migrations were applied successfully, and the database connection was verified.
+
+### Security
+- Database credentials are stored in `.env`.
+- Django SECRET_KEY is stored in `.env`.
+- `.env` is excluded from Git using `.gitignore`.
+- Never upload passwords or secret keys to GitHub.
+
+### Day 22 Progress
+**Status:** Completed
+
+The Django backend is successfully connected to the PostgreSQL database `inventory_db`.
