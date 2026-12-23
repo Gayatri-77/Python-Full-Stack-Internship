@@ -96,3 +96,40 @@ All initial Django migrations were applied successfully, and the database connec
 **Status:** Completed
 
 The Django backend is successfully connected to the PostgreSQL database `inventory_db`.
+
+
+
+## Day 23 — Model Creation
+
+### Objective
+Created inventory models and mapped them to PostgreSQL database tables using Django ORM.
+
+### Models Created
+1. Category
+2. Supplier
+3. Product
+4. StockMovement
+
+### Features Implemented
+- Added appropriate model fields and validation constraints.
+- Added unique SKU for products.
+- Added STOCK_IN and STOCK_OUT movement choices.
+- Configured timestamps for tracking record creation and updates.
+- Established foreign-key relationships between models.
+- Added quantity and price validation.
+
+### Database Migrations
+Created and applied initial migrations for all four inventory apps.
+
+Command used:
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### Verification
+- Verified all four inventory tables in PostgreSQL using pgAdmin.
+- Django system check completed successfully.
+
+### Status
+Day 23 — Completed.
