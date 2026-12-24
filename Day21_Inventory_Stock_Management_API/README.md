@@ -133,3 +133,36 @@ python manage.py migrate
 
 ### Status
 Day 23 — Completed.
+
+
+## Day 24 — Django ORM & Querying
+
+### Objective
+Implemented and tested Django ORM queries for Products, Categories, and Suppliers.
+
+### Topics Covered
+- Django ORM and QuerySets
+- Model managers
+- `all()`, `filter()`, `get()`, and `exclude()`
+- Related object queries
+
+### Queries Implemented
+- Retrieved all products, categories, and suppliers.
+- Searched products using SKU and name.
+- Retrieved products by category and supplier.
+- Retrieved related products using `category.products.all()` and `supplier.products.all()`.
+- Tested supplier and category queries.
+- Used `count()` to count database records.
+- Tested queries using the Django shell.
+
+### Sample Test Data
+- Category: Electronics
+- Supplier: ABC Suppliers
+- Product: Laptop
+- SKU: ELEC001
+
+### Verification
+All ORM queries were executed successfully through the Django shell using the PostgreSQL database.
+
+### Status
+Day 24 — Completed.
