@@ -166,3 +166,54 @@ All ORM queries were executed successfully through the Django shell using the Po
 
 ### Status
 Day 24 — Completed.
+
+
+## Day 25 – Serializers & Business Logic
+
+### Topics Covered
+- Django REST Framework Serializers
+- ModelSerializer
+- Field Validation
+- ModelViewSet and API Routing
+- Business Logic and Separation of Concerns
+
+### Tasks Completed
+
+1. Created serializers for Product, Category, Supplier, and StockMovement.
+2. Added validations:
+   - Category and supplier names cannot be empty.
+   - Duplicate product SKUs are rejected.
+   - Product price must be greater than zero.
+   - Product quantity cannot be negative.
+   - Stock movement quantity must be greater than zero.
+   - Invalid stock movement types are rejected.
+3. Created a stock movement service function to handle stock IN and stock OUT operations.
+4. Used database transactions to maintain stock consistency.
+5. Prevented stock OUT operations when sufficient stock is unavailable.
+6. Implemented ModelViewSets and DefaultRouter for all four APIs.
+7. Tested valid and invalid API requests.
+
+### API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET, POST | `/api/categories/` | Manage categories |
+| GET, POST | `/api/products/` | Manage products |
+| GET, POST | `/api/suppliers/` | Manage suppliers |
+| GET, POST | `/api/stock-movements/` | Manage stock movements |
+| GET | `/api/health/` | Check API status |
+
+### Testing Performed
+- Successfully retrieved categories, products, and suppliers.
+- Tested stock IN and stock OUT operations.
+- Verified automatic product quantity updates.
+- Tested insufficient stock validation.
+- Tested duplicate SKU validation.
+- Tested invalid price and negative quantity.
+- Verified that zero product quantity is allowed.
+- Tested invalid stock movement quantity.
+- Verified successful and failed API responses (HTTP 200, 201, and 400).
+- Ran Django system checks successfully.
+
+### Result
+Successfully implemented serializers, validation rules, API endpoints, and inventory business logic using Django REST Framework.

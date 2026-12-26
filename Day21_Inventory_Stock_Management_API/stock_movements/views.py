@@ -1,3 +1,8 @@
-from django.shortcuts import render
+from rest_framework import viewsets
+from .models import StockMovement
+from .serializers import StockMovementSerializer
 
-# Create your views here.
+
+class StockMovementViewSet(viewsets.ModelViewSet):
+    queryset = StockMovement.objects.select_related('product').all()
+    serializer_class = StockMovementSerializer
