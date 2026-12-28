@@ -217,3 +217,39 @@ Day 24 — Completed.
 
 ### Result
 Successfully implemented serializers, validation rules, API endpoints, and inventory business logic using Django REST Framework.
+
+
+## Day 26 – Product GET APIs
+
+### Topics Covered
+- API Views and ViewSets
+- URL Routing
+- GET Requests
+- Query Parameters
+- Response Handling
+
+### Tasks Completed
+1. Created an API endpoint to retrieve all products.
+2. Implemented an endpoint to retrieve a product by ID.
+3. Added product search using name or SKU.
+4. Handled requests for products that do not exist.
+5. Tested all APIs using Postman.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/products/` | Retrieve all products |
+| GET | `/api/products/1/` | Retrieve product by ID |
+| GET | `/api/products/?search=Laptop` | Search by product name |
+| GET | `/api/products/?search=ELEC002` | Search by SKU |
+
+### Testing Results
+- Retrieve all products – 200 OK
+- Retrieve product by ID – 200 OK
+- Search by name – 200 OK
+- Search by SKU – 200 OK
+- Product not found – 404 Not Found
+
+### Outcome
+Successfully implemented and tested product retrieval APIs with search functionality and appropriate error handling.
