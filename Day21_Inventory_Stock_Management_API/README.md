@@ -253,3 +253,48 @@ Successfully implemented serializers, validation rules, API endpoints, and inven
 
 ### Outcome
 Successfully implemented and tested product retrieval APIs with search functionality and appropriate error handling.
+
+
+
+## Day 27 — Product POST API & Validation
+
+### Objective
+To implement a Product POST API for creating new products with proper data validation and meaningful error responses.
+
+### API Endpoint
+- Method: POST
+- URL: `/api/products/`
+- Purpose: Create a new product.
+
+### Request Body
+```json
+{
+    "name": "Mouse",
+    "sku": "ELEC003",
+    "description": "Wireless Mouse",
+    "category": 1,
+    "supplier": 1,
+    "price": "750.00",
+    "quantity": 10,
+    "low_stock_threshold": 5
+}
+```
+
+### Validations
+- Product name cannot be blank.
+- SKU must be unique and cannot be empty.
+- Price must be greater than zero.
+- Quantity cannot be negative.
+- Required fields such as category and supplier must be provided.
+
+### Postman Testing
+1. Valid product creation — 201 Created.
+2. Duplicate SKU — 400 Bad Request.
+3. Zero price — 400 Bad Request.
+4. Negative quantity — 400 Bad Request.
+5. Empty product name — 400 Bad Request.
+6. Missing supplier — 400 Bad Request.
+7. Whitespace-only product name — 400 Bad Request.
+
+### Result
+Successfully tested the Product POST API using Postman. Product creation and validation errors worked as expected.
