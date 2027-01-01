@@ -384,3 +384,40 @@ To implement product deletion APIs and configure consistent exception handling.
 
 ### Result
 Successfully implemented product deletion and custom exception handling. Verified missing records, duplicate SKUs, invalid IDs, and consistent error responses using Postman.
+
+## Day 30 – Category & Supplier Modules
+
+### Objective
+Implemented complete CRUD REST APIs for Category and Supplier modules with serializer validation and related-data protection.
+
+### Category API
+- GET all categories
+- GET category by ID
+- POST create category
+- PUT update category
+- PATCH partial category update
+- DELETE category
+
+### Supplier API
+- GET all suppliers
+- GET supplier by ID
+- POST create supplier
+- PUT update supplier
+- PATCH partial supplier update
+- DELETE supplier
+
+### Validation
+- Category name is required.
+- Duplicate category names are rejected.
+- Supplier name is required.
+- Supplier email is required and must be valid.
+- Duplicate supplier emails are rejected.
+- Supplier phone number accepts digits only.
+
+### Related Data Protection
+- Categories referenced by products cannot be deleted.
+- Suppliers referenced by products cannot be deleted.
+- Protected deletion errors return HTTP 400 with a structured error response.
+
+### Testing
+All Category and Supplier CRUD operations and validation cases were tested successfully using Postman.
