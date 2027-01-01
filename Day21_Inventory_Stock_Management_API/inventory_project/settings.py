@@ -142,3 +142,10 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# Django REST Framework Settings
+
+REST_FRAMEWORK = {
+    'EXCEPTION_HANDLER': 'inventory_project.exceptions.custom_exception_handler',
+}

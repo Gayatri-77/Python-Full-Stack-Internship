@@ -336,3 +336,51 @@ To implement product update APIs using PUT and PATCH methods with proper validat
 
 ### Result
 Successfully implemented and tested product update APIs with full and partial updates, serializer validation, and appropriate error responses.
+
+
+## Day 29 — Delete API & Exception Handling
+
+### Objective
+To implement product deletion APIs and configure consistent exception handling.
+
+### Topics Covered
+- DELETE requests
+- API exceptions
+- Custom error responses
+- HTTP status codes
+- Consistent response structure
+
+### API Endpoint
+`DELETE /api/products/<id>/`
+
+### Implementation
+1. Used the existing ProductViewSet to support product deletion.
+2. Created a custom exception handler in `inventory_project/exceptions.py`.
+3. Configured the custom exception handler in Django REST Framework settings.
+4. Standardized error responses with success, status, status_code, and errors fields.
+
+### Custom Error Response Structure
+
+```json
+{
+    "success": false,
+    "status": "error",
+    "status_code": 404,
+    "errors": {
+        "detail": "No Product matches the given query."
+    }
+}
+```
+
+### Postman Testing Results
+
+| Test Case | HTTP Status | Result |
+|---|---|---|
+| Delete existing product | 204 No Content | Passed |
+| Delete non-existing product | 404 Not Found | Passed |
+| Duplicate SKU | 400 Bad Request | Passed |
+| Invalid product ID | 404 Not Found | Passed |
+| Retrieve deleted product | 404 Not Found | Passed |
+
+### Result
+Successfully implemented product deletion and custom exception handling. Verified missing records, duplicate SKUs, invalid IDs, and consistent error responses using Postman.
