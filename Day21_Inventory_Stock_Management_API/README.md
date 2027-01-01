@@ -298,3 +298,41 @@ To implement a Product POST API for creating new products with proper data valid
 
 ### Result
 Successfully tested the Product POST API using Postman. Product creation and validation errors worked as expected.
+
+
+## Day 28 — Product Update APIs
+
+### Objective
+To implement product update APIs using PUT and PATCH methods with proper validation.
+
+### Topics Covered
+- PUT and PATCH requests
+- Full and partial updates
+- Serializer validation
+- Database updates
+- HTTP status codes
+
+### API Endpoint
+`/api/products/<id>/`
+
+### Operations Performed
+
+1. **PUT Request:** Updated complete product details.
+2. **PATCH Request:** Updated selected fields such as price and quantity without changing other fields.
+3. Tested invalid price and negative quantity.
+4. Tested duplicate SKU validation.
+5. Tested updating a product that does not exist.
+
+### Postman Testing Results
+
+| Test Case | Expected Status | Result |
+|---|---|---|
+| PUT – Full update | 200 OK | Passed |
+| PATCH – Partial update | 200 OK | Passed |
+| Invalid price | 400 Bad Request | Passed |
+| Negative quantity | 400 Bad Request | Passed |
+| Duplicate SKU | 400 Bad Request | Passed |
+| Non-existing product | 404 Not Found | Passed |
+
+### Result
+Successfully implemented and tested product update APIs with full and partial updates, serializer validation, and appropriate error responses.
